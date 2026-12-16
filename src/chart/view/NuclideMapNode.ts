@@ -462,6 +462,8 @@ export class NuclideMapNode extends Node {
     let start: Vector2 | null = null;
     let startCenter = Vector2.ZERO;
     let moved = false;
+    // Pointer-only: on the keyboard the arrows move the selected nuclide (addKeyboardListener),
+    // and the map follows it, so there is no separate keyboard pan.
     hitArea.addInputListener(
       new DragListener({
         press: (event) => {
