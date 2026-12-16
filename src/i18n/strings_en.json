@@ -98,7 +98,6 @@
     "quantities": {
       "z": "Z",
       "n": "N",
-      "a": "A",
       "halfLife": "Half-life",
       "decay": "Decay",
       "bindingPerNucleon": "B/A",
