@@ -58,7 +58,8 @@
       "currentDetailsPattern": "Mass number {{a}}. Beta-stable: {{stable}}.",
       "controls": {
         "chart": "Isobar mass parabola",
-        "chartHelp": "Left and right arrows move to the neighbouring isobar."
+        "chartHelp": "Left and right arrows move to the neighbouring isobar.",
+        "massNumberQuickPickPattern": "Mass number {{a}}"
       }
     },
     "halfLives": {
@@ -84,7 +85,8 @@
         "chainChart": "Decay chain",
         "chainChartHelp": "Arrow keys move along the chain.",
         "timeSlider": "Time",
-        "massNumberSlider": "Fission-product mass number"
+        "massNumberSlider": "Fission-product mass number",
+        "massNumberQuickPickPattern": "Mass number {{a}}"
       }
     }
   },

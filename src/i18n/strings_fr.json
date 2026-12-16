@@ -58,7 +58,8 @@
       "currentDetailsPattern": "Nombre de masse {{a}}. Bêta-stables : {{stable}}.",
       "controls": {
         "chart": "Parabole de masse des isobares",
-        "chartHelp": "Les flèches gauche et droite passent à l'isobare voisin."
+        "chartHelp": "Les flèches gauche et droite passent à l'isobare voisin.",
+        "massNumberQuickPickPattern": "Nombre de masse {{a}}"
       }
     },
     "halfLives": {
@@ -84,7 +85,8 @@
         "chainChart": "Chaîne de désintégration",
         "chainChartHelp": "Les flèches se déplacent le long de la chaîne.",
         "timeSlider": "Temps",
-        "massNumberSlider": "Nombre de masse des produits de fission"
+        "massNumberSlider": "Nombre de masse des produits de fission",
+        "massNumberQuickPickPattern": "Nombre de masse {{a}}"
       }
     }
   },

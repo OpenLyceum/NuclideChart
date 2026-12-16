@@ -7,7 +7,13 @@ import { ISOBARS_SCREEN_VIEW_SETTINGS } from "../../NuclideChartConstants.js";
  * double-β arrows where single β is closed. A slider and quick picks choose A.
  */
 
-import { DerivedProperty, Multilink, type Property, type TReadOnlyProperty } from "scenerystack/axon";
+import {
+  DerivedProperty,
+  Multilink,
+  PatternStringProperty,
+  type Property,
+  type TReadOnlyProperty,
+} from "scenerystack/axon";
 import { Range, roundSymmetric, Vector2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
@@ -205,7 +211,7 @@ export class IsobarsScreenView extends ScreenView {
           listener: () => {
             model.massNumberProperty.value = a;
           },
-          accessibleName: `A = ${a}`,
+          accessibleName: new PatternStringProperty(a11y.controls.massNumberQuickPickPatternStringProperty, { a }),
         }),
     );
     const strip = new HBox({

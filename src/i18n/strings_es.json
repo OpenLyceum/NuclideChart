@@ -58,7 +58,8 @@
       "currentDetailsPattern": "Número másico {{a}}. Beta-estables: {{stable}}.",
       "controls": {
         "chart": "Parábola de masa de los isóbaros",
-        "chartHelp": "Las flechas izquierda y derecha pasan al isóbaro vecino."
+        "chartHelp": "Las flechas izquierda y derecha pasan al isóbaro vecino.",
+        "massNumberQuickPickPattern": "Número másico {{a}}"
       }
     },
     "halfLives": {
@@ -84,7 +85,8 @@
         "chainChart": "Cadena de desintegración",
         "chainChartHelp": "Las flechas se mueven a lo largo de la cadena.",
         "timeSlider": "Tiempo",
-        "massNumberSlider": "Número másico de los productos de fisión"
+        "massNumberSlider": "Número másico de los productos de fisión",
+        "massNumberQuickPickPattern": "Número másico {{a}}"
       }
     }
   },

@@ -9,7 +9,7 @@ import { DECAY_CHAINS_SCREEN_VIEW_SETTINGS } from "../../NuclideChartConstants.j
  * along a chosen A.
  */
 
-import { DerivedProperty, type TReadOnlyProperty } from "scenerystack/axon";
+import { DerivedProperty, PatternStringProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import { StringUtils } from "scenerystack/phetcommon";
 import { HBox, Node, RichText, Text, VBox } from "scenerystack/scenery";
@@ -261,7 +261,7 @@ export class DecayChainsScreenView extends ScreenView {
           listener: () => {
             model.fissionMassNumberProperty.value = a;
           },
-          accessibleName: `A = ${a}`,
+          accessibleName: new PatternStringProperty(a11y.controls.massNumberQuickPickPatternStringProperty, { a }),
         }),
     );
     const fissionControls = new VBox({
