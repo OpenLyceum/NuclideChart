@@ -7,4 +7,8 @@
 
 import { NuclideChartKeyboardHelpContent } from "../../common/view/NuclideChartKeyboardHelpContent.js";
 
-export class ShellsKeyboardHelpContent extends NuclideChartKeyboardHelpContent {}
+export class ShellsKeyboardHelpContent extends NuclideChartKeyboardHelpContent {
+  public constructor() {
+    super({ slider: false });
+  }
+}

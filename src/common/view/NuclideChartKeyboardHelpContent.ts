@@ -23,6 +23,7 @@ export type NuclideChartKeyboardHelpOptions = {
   readonly map?: boolean;
   /** Whether the screen has a combo box. */
   readonly comboBox?: boolean;
+  readonly slider?: boolean;
 };
 
 export class NuclideChartKeyboardHelpContent extends TwoColumnKeyboardHelpContent {
@@ -51,6 +52,10 @@ export class NuclideChartKeyboardHelpContent extends TwoColumnKeyboardHelpConten
     );
     const right: KeyboardHelpSection[] = options.comboBox ? [new ComboBoxKeyboardHelpSection()] : [];
     right.push(new BasicActionsKeyboardHelpSection({ withCheckboxContent: true }));
-    super([selection, new SliderControlsKeyboardHelpSection()], right);
+    const left = [selection];
+    if (options.slider !== false) {
+      left.push(new SliderControlsKeyboardHelpSection());
+    }
+    super(left, right);
   }
 }
