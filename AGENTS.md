@@ -85,11 +85,7 @@ Formulas, data and their sources are in [`doc/model.md`](doc/model.md). Architec
 
 ## Compliance carve-outs
 
-- **Hardcoded colours.**
-  - The viridis and blue–white–red scale stops in `src/common/view/mapColors.ts`. They are
-    data-visualization palettes that are the same in both profiles.
-  - `NuclideChartColors.contrastTextDark` / `contrastTextLight` — luminance-picked label text
-    on map/chain fills (used from `NuclideMapNode.ts` and `ChainDiagramNode.ts`). Not themeable.
+None. This sim follows the template, the compliance audit and the skill probes without approved deviations.
 
 ## Commands
 
