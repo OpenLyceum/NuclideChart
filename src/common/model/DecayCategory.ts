@@ -10,15 +10,7 @@ import { Enumeration, EnumerationValue } from "scenerystack/phet-core";
 import { type DecayBranch, isStableUnder, type Nuclide, type StabilityDefinition } from "./NuclideTable.js";
 
 type DecayCategoryKey =
-  | "stable"
-  | "betaMinus"
-  | "betaPlus"
-  | "alpha"
-  | "fission"
-  | "proton"
-  | "neutron"
-  | "isomeric"
-  | "unknown";
+  "stable" | "betaMinus" | "betaPlus" | "alpha" | "fission" | "proton" | "neutron" | "isomeric" | "unknown";
 
 export class DecayCategory extends EnumerationValue {
   public static readonly STABLE = new DecayCategory("stable");

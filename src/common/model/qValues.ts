@@ -18,13 +18,7 @@ import { ELECTRON_REST_ENERGY_KEV } from "./NuclearConstants.js";
 import { hasMode, NUCLIDE_TABLE, type Nuclide, type NuclideTable } from "./NuclideTable.js";
 
 export type DecayChannel =
-  | "alpha"
-  | "betaMinus"
-  | "electronCapture"
-  | "betaPlus"
-  | "doubleBetaMinus"
-  | "proton"
-  | "neutron";
+  "alpha" | "betaMinus" | "electronCapture" | "betaPlus" | "doubleBetaMinus" | "proton" | "neutron";
 
 const DECAY_CHANNELS: readonly DecayChannel[] = [
   "alpha",

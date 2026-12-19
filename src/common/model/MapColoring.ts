@@ -14,14 +14,7 @@ import type { Nuclide } from "../../common/model/NuclideTable.js";
 export type ScaleKind = "categorical" | "sequential" | "diverging";
 
 type MapColoringKey =
-  | "decayMode"
-  | "halfLife"
-  | "bindingPerNucleon"
-  | "residual"
-  | "abundance"
-  | "measurement"
-  | "quadrupole"
-  | "spin";
+  "decayMode" | "halfLife" | "bindingPerNucleon" | "residual" | "abundance" | "measurement" | "quadrupole" | "spin";
 
 export class MapColoring extends EnumerationValue {
   public static readonly DECAY_MODE = new MapColoring("decayMode", "categorical", 0, 0, () => null);
