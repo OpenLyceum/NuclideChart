@@ -8,92 +8,6 @@
     "halfLives": "Vidas medias",
     "decayChains": "Cadenas de desintegración"
   },
-  "a11y": {
-    "chart": {
-      "screenSummary": {
-        "playArea": "El área de juego es una carta de los 3386 nucleidos conocidos: el número de neutrones N crece de izquierda a derecha y el número de protones Z de abajo arriba. Cada casilla es un nucleido, coloreado según la propiedad elegida.",
-        "controlArea": "El área de control elige el coloreado, muestra los datos del nucleido seleccionado, abre un predictor de valores Q y un censo de nucleidos estables, y filtra por vida media.",
-        "interactionHint": "Enfoque la carta y use las flechas para avanzar un neutrón o un protón cada vez; más y menos hacen zoom."
-      },
-      "currentDetailsPattern": "Coloreado por {{coloring}}. Seleccionado {{label}}: {{z}} protones, {{n}} neutrones, {{decay}}.",
-      "controls": {
-        "map": "Carta de nucleidos",
-        "mapHelp": "Las flechas mueven la selección un neutrón o un protón cada vez. Más y menos hacen zoom.",
-        "selectionPattern": "Seleccionado {{label}}: {{z}} protones, {{n}} neutrones, {{decay}}.",
-        "coloring": "Colorear por",
-        "zoom": "Zoom",
-        "halfLifeThreshold": "Umbral de vida media"
-      }
-    },
-    "bindingEnergy": {
-      "screenSummary": {
-        "playArea": "El área de juego representa la energía de enlace por nucleón frente al número másico para cada nucleido de masa conocida, o el residuo medida menos fórmula de masas frente a N o Z.",
-        "controlArea": "El área de control elige la gráfica, ajusta los cinco coeficientes de la fórmula de masas y calcula la energía liberada por fisión o fusión.",
-        "interactionHint": "Enfoque la gráfica y recorra los nucleidos con las flechas; busque los picos en los números mágicos en las gráficas de residuos."
-      },
-      "currentDetailsPattern": "Seleccionado {{label}}: energía de enlace por nucleón {{value}} MeV. La fórmula de masas se aparta de las masas medidas {{rms}} MeV en promedio.",
-      "controls": {
-        "cursor": "Cursor de nucleido",
-        "cursorHelp": "Las flechas izquierda y derecha cambian de número másico; arriba y abajo recorren los isóbaros de un mismo número másico."
-      }
-    },
-    "shells": {
-      "screenSummary": {
-        "playArea": "El área de juego representa las energías de separación de nucleones, una línea por elemento o por número de neutrones. La línea del nucleido seleccionado aparece resaltada.",
-        "controlArea": "El área de control elige la separación de uno o dos nucleones, neutrones o protones, y muestra el valor del nucleido seleccionado y la caída hasta el siguiente.",
-        "interactionHint": "Con las flechas, siga una línea y busque las caídas bruscas después de 8, 20, 28, 50, 82 y 126."
-      },
-      "currentDetailsPattern": "Seleccionado {{label}}: energía de separación {{value}} MeV.",
-      "controls": {
-        "chart": "Gráfica de energías de separación",
-        "chartHelp": "Las flechas mueven entre puntos: izquierda y derecha a lo largo de una línea, arriba y abajo a las líneas vecinas."
-      }
-    },
-    "isobars": {
-      "screenSummary": {
-        "playArea": "El área de juego muestra los isóbaros de un número másico como exceso de masa frente al número de protones, con las parábolas de masa y una flecha para cada desintegración beta permitida.",
-        "controlArea": "El área de control elige el número másico y enumera los isóbaros beta-estables y las posibles desintegraciones doble beta.",
-        "interactionHint": "Cambie el número másico con el deslizador o los botones rápidos; compare números másicos pares e impares."
-      },
-      "currentDetailsPattern": "Número másico {{a}}. Beta-estables: {{stable}}.",
-      "controls": {
-        "chart": "Parábola de masa de los isóbaros",
-        "chartHelp": "Las flechas izquierda y derecha pasan al isóbaro vecino.",
-        "massNumberQuickPickPattern": "Número másico {{a}}"
-      }
-    },
-    "halfLives": {
-      "screenSummary": {
-        "playArea": "El área de juego representa vidas medias: todas, frente al número másico o a la distancia al valle, las rectas de Geiger–Nuttall de los emisores alfa, o la regla de Sargent para los emisores beta.",
-        "controlArea": "El área de control elige la vista y la escala, y muestra los datos del nucleido seleccionado.",
-        "interactionHint": "Cambie a la escala lineal y vuelva para ver lo que revela una escala logarítmica."
-      },
-      "currentDetailsPattern": "Seleccionado {{label}}, vida media {{halfLife}}.",
-      "controls": {
-        "chart": "Gráfica de vidas medias",
-        "chartHelp": "Las flechas van al nucleido más cercano en esa dirección."
-      }
-    },
-    "decayChains": {
-      "screenSummary": {
-        "playArea": "El área de juego muestra una serie radiactiva natural sobre la carta de nucleidos y la actividad de cada miembro en el tiempo, o los rendimientos de fisión y la cadena beta de un número másico.",
-        "controlArea": "El área de control elige la serie, el tiempo transcurrido, o el núcleo que se fisiona y el número másico.",
-        "interactionHint": "Arrastre el deslizador de tiempo para ver cómo cada actividad de la cadena alcanza la del padre: el equilibrio secular."
-      },
-      "currentDetailsPattern": "Tiempo {{time}} desde la formación de la muestra, serie de {{parent}}.",
-      "controls": {
-        "chainChart": "Cadena de desintegración",
-        "chainChartHelp": "Las flechas se mueven a lo largo de la cadena.",
-        "timeSlider": "Tiempo",
-        "massNumberSlider": "Número másico de los productos de fisión",
-        "massNumberQuickPickPattern": "Número másico {{a}}"
-      }
-    }
-  },
-  "preferences": {
-    "title": "Simulación",
-    "showEquations": "Mostrar ecuaciones"
-  },
   "common": {
     "quantities": {
       "z": "Z",
@@ -393,5 +307,91 @@
       "nuclide": "Nucleido",
       "independent": "Producido directamente (%)"
     }
+  },
+  "a11y": {
+    "chart": {
+      "screenSummary": {
+        "playArea": "El área de juego es una carta de los 3386 nucleidos conocidos: el número de neutrones N crece de izquierda a derecha y el número de protones Z de abajo arriba. Cada casilla es un nucleido, coloreado según la propiedad elegida.",
+        "controlArea": "El área de control elige el coloreado, muestra los datos del nucleido seleccionado, abre un predictor de valores Q y un censo de nucleidos estables, y filtra por vida media.",
+        "interactionHint": "Enfoque la carta y use las flechas para avanzar un neutrón o un protón cada vez; más y menos hacen zoom."
+      },
+      "currentDetailsPattern": "Coloreado por {{coloring}}. Seleccionado {{label}}: {{z}} protones, {{n}} neutrones, {{decay}}.",
+      "controls": {
+        "map": "Carta de nucleidos",
+        "mapHelp": "Las flechas mueven la selección un neutrón o un protón cada vez. Más y menos hacen zoom.",
+        "selectionPattern": "Seleccionado {{label}}: {{z}} protones, {{n}} neutrones, {{decay}}.",
+        "coloring": "Colorear por",
+        "zoom": "Zoom",
+        "halfLifeThreshold": "Umbral de vida media"
+      }
+    },
+    "bindingEnergy": {
+      "screenSummary": {
+        "playArea": "El área de juego representa la energía de enlace por nucleón frente al número másico para cada nucleido de masa conocida, o el residuo medida menos fórmula de masas frente a N o Z.",
+        "controlArea": "El área de control elige la gráfica, ajusta los cinco coeficientes de la fórmula de masas y calcula la energía liberada por fisión o fusión.",
+        "interactionHint": "Enfoque la gráfica y recorra los nucleidos con las flechas; busque los picos en los números mágicos en las gráficas de residuos."
+      },
+      "currentDetailsPattern": "Seleccionado {{label}}: energía de enlace por nucleón {{value}} MeV. La fórmula de masas se aparta de las masas medidas {{rms}} MeV en promedio.",
+      "controls": {
+        "cursor": "Cursor de nucleido",
+        "cursorHelp": "Las flechas izquierda y derecha cambian de número másico; arriba y abajo recorren los isóbaros de un mismo número másico."
+      }
+    },
+    "shells": {
+      "screenSummary": {
+        "playArea": "El área de juego representa las energías de separación de nucleones, una línea por elemento o por número de neutrones. La línea del nucleido seleccionado aparece resaltada.",
+        "controlArea": "El área de control elige la separación de uno o dos nucleones, neutrones o protones, y muestra el valor del nucleido seleccionado y la caída hasta el siguiente.",
+        "interactionHint": "Con las flechas, siga una línea y busque las caídas bruscas después de 8, 20, 28, 50, 82 y 126."
+      },
+      "currentDetailsPattern": "Seleccionado {{label}}: energía de separación {{value}} MeV.",
+      "controls": {
+        "chart": "Gráfica de energías de separación",
+        "chartHelp": "Las flechas mueven entre puntos: izquierda y derecha a lo largo de una línea, arriba y abajo a las líneas vecinas."
+      }
+    },
+    "isobars": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra los isóbaros de un número másico como exceso de masa frente al número de protones, con las parábolas de masa y una flecha para cada desintegración beta permitida.",
+        "controlArea": "El área de control elige el número másico y enumera los isóbaros beta-estables y las posibles desintegraciones doble beta.",
+        "interactionHint": "Cambie el número másico con el deslizador o los botones rápidos; compare números másicos pares e impares."
+      },
+      "currentDetailsPattern": "Número másico {{a}}. Beta-estables: {{stable}}.",
+      "controls": {
+        "chart": "Parábola de masa de los isóbaros",
+        "chartHelp": "Las flechas izquierda y derecha pasan al isóbaro vecino.",
+        "massNumberQuickPickPattern": "Número másico {{a}}"
+      }
+    },
+    "halfLives": {
+      "screenSummary": {
+        "playArea": "El área de juego representa vidas medias: todas, frente al número másico o a la distancia al valle, las rectas de Geiger–Nuttall de los emisores alfa, o la regla de Sargent para los emisores beta.",
+        "controlArea": "El área de control elige la vista y la escala, y muestra los datos del nucleido seleccionado.",
+        "interactionHint": "Cambie a la escala lineal y vuelva para ver lo que revela una escala logarítmica."
+      },
+      "currentDetailsPattern": "Seleccionado {{label}}, vida media {{halfLife}}.",
+      "controls": {
+        "chart": "Gráfica de vidas medias",
+        "chartHelp": "Las flechas van al nucleido más cercano en esa dirección."
+      }
+    },
+    "decayChains": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra una serie radiactiva natural sobre la carta de nucleidos y la actividad de cada miembro en el tiempo, o los rendimientos de fisión y la cadena beta de un número másico.",
+        "controlArea": "El área de control elige la serie, el tiempo transcurrido, o el núcleo que se fisiona y el número másico.",
+        "interactionHint": "Arrastre el deslizador de tiempo para ver cómo cada actividad de la cadena alcanza la del padre: el equilibrio secular."
+      },
+      "currentDetailsPattern": "Tiempo {{time}} desde la formación de la muestra, serie de {{parent}}.",
+      "controls": {
+        "chainChart": "Cadena de desintegración",
+        "chainChartHelp": "Las flechas se mueven a lo largo de la cadena.",
+        "timeSlider": "Tiempo",
+        "massNumberSlider": "Número másico de los productos de fisión",
+        "massNumberQuickPickPattern": "Número másico {{a}}"
+      }
+    }
+  },
+  "preferences": {
+    "title": "Simulación",
+    "showEquations": "Mostrar ecuaciones"
   }
 }
