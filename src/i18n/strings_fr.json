@@ -8,92 +8,6 @@
     "halfLives": "Demi-vies",
     "decayChains": "Chaînes de désintégration"
   },
-  "a11y": {
-    "chart": {
-      "screenSummary": {
-        "playArea": "La zone de jeu est une carte des 3 386 nucléides connus : le nombre de neutrons N croît de gauche à droite et le nombre de protons Z de bas en haut. Chaque case est un nucléide, coloré selon la propriété choisie.",
-        "controlArea": "La zone de contrôle choisit la coloration, affiche les données du nucléide sélectionné, ouvre un prédicteur de valeurs Q et un recensement des nucléides stables, et filtre par demi-vie.",
-        "interactionHint": "Placez le focus sur la carte et utilisez les flèches pour avancer d'un neutron ou d'un proton à la fois ; plus et moins zooment."
-      },
-      "currentDetailsPattern": "Coloré selon : {{coloring}}. Sélection : {{label}}, {{z}} protons, {{n}} neutrons, {{decay}}.",
-      "controls": {
-        "map": "Carte des nucléides",
-        "mapHelp": "Les flèches déplacent la sélection d'un neutron ou d'un proton à la fois. Plus et moins zooment.",
-        "selectionPattern": "Sélection : {{label}}, {{z}} protons, {{n}} neutrons, {{decay}}.",
-        "coloring": "Colorer selon",
-        "zoom": "Zoom",
-        "halfLifeThreshold": "Seuil de demi-vie"
-      }
-    },
-    "bindingEnergy": {
-      "screenSummary": {
-        "playArea": "La zone de jeu trace l'énergie de liaison par nucléon en fonction du nombre de masse pour chaque nucléide de masse connue, ou l'écart mesure moins formule de masse en fonction de N ou de Z.",
-        "controlArea": "La zone de contrôle choisit le graphique, règle ou ajuste les cinq coefficients de la formule de masse, et calcule l'énergie libérée par fission ou par fusion.",
-        "interactionHint": "Placez le focus sur le graphique et parcourez les nucléides avec les flèches ; cherchez les bosses aux nombres magiques dans les graphiques d'écart."
-      },
-      "currentDetailsPattern": "Sélection : {{label}}, énergie de liaison par nucléon {{value}} MeV. La formule de masse s'écarte des masses mesurées de {{rms}} MeV en moyenne.",
-      "controls": {
-        "cursor": "Curseur de nucléide",
-        "cursorHelp": "Les flèches gauche et droite changent de nombre de masse ; haut et bas parcourent les isobares d'un même nombre de masse."
-      }
-    },
-    "shells": {
-      "screenSummary": {
-        "playArea": "La zone de jeu trace les énergies de séparation des nucléons, une ligne par élément ou par nombre de neutrons. La ligne du nucléide sélectionné est mise en évidence.",
-        "controlArea": "La zone de contrôle choisit la séparation d'un ou de deux nucléons, neutrons ou protons, et affiche la valeur du nucléide sélectionné et la chute jusqu'au suivant.",
-        "interactionHint": "Avec les flèches, suivez une ligne et cherchez les chutes brusques après 8, 20, 28, 50, 82 et 126."
-      },
-      "currentDetailsPattern": "Sélection : {{label}}, énergie de séparation {{value}} MeV.",
-      "controls": {
-        "chart": "Graphique des énergies de séparation",
-        "chartHelp": "Les flèches déplacent entre les points : gauche et droite le long d'une ligne, haut et bas vers les lignes voisines."
-      }
-    },
-    "isobars": {
-      "screenSummary": {
-        "playArea": "La zone de jeu montre les isobares d'un nombre de masse : excès de masse en fonction du nombre de protons, avec les paraboles de masse et une flèche pour chaque désintégration bêta permise.",
-        "controlArea": "La zone de contrôle choisit le nombre de masse et liste les isobares bêta-stables et les éventuelles désintégrations double bêta.",
-        "interactionHint": "Changez le nombre de masse avec le curseur ou les boutons rapides ; comparez les nombres de masse pairs et impairs."
-      },
-      "currentDetailsPattern": "Nombre de masse {{a}}. Bêta-stables : {{stable}}.",
-      "controls": {
-        "chart": "Parabole de masse des isobares",
-        "chartHelp": "Les flèches gauche et droite passent à l'isobare voisin.",
-        "massNumberQuickPickPattern": "Nombre de masse {{a}}"
-      }
-    },
-    "halfLives": {
-      "screenSummary": {
-        "playArea": "La zone de jeu trace des demi-vies : toutes, en fonction du nombre de masse ou de la distance à la vallée, les droites de Geiger–Nuttall des émetteurs alpha, ou la règle de Sargent pour les émetteurs bêta.",
-        "controlArea": "La zone de contrôle choisit la vue et l'échelle, et affiche les données du nucléide sélectionné.",
-        "interactionHint": "Passez à l'échelle linéaire puis revenez pour voir ce que révèle une échelle logarithmique."
-      },
-      "currentDetailsPattern": "Sélection : {{label}}, demi-vie {{halfLife}}.",
-      "controls": {
-        "chart": "Graphique des demi-vies",
-        "chartHelp": "Les flèches vont au nucléide le plus proche dans cette direction."
-      }
-    },
-    "decayChains": {
-      "screenSummary": {
-        "playArea": "La zone de jeu montre une famille radioactive naturelle sur la carte des nucléides et l'activité de chaque membre au cours du temps, ou les rendements de fission et la chaîne bêta d'un nombre de masse.",
-        "controlArea": "La zone de contrôle choisit la famille, le temps écoulé, ou le noyau fissile et le nombre de masse.",
-        "interactionHint": "Faites glisser le curseur de temps pour voir chaque activité de la chaîne rejoindre celle du parent : l'équilibre séculaire."
-      },
-      "currentDetailsPattern": "Temps {{time}} après la formation de l'échantillon, famille de {{parent}}.",
-      "controls": {
-        "chainChart": "Chaîne de désintégration",
-        "chainChartHelp": "Les flèches se déplacent le long de la chaîne.",
-        "timeSlider": "Temps",
-        "massNumberSlider": "Nombre de masse des produits de fission",
-        "massNumberQuickPickPattern": "Nombre de masse {{a}}"
-      }
-    }
-  },
-  "preferences": {
-    "title": "Simulation",
-    "showEquations": "Afficher les équations"
-  },
   "common": {
     "quantities": {
       "z": "Z",
@@ -393,5 +307,91 @@
       "nuclide": "Nucléide",
       "independent": "Produit directement (%)"
     }
+  },
+  "a11y": {
+    "chart": {
+      "screenSummary": {
+        "playArea": "La zone de jeu est une carte des 3 386 nucléides connus : le nombre de neutrons N croît de gauche à droite et le nombre de protons Z de bas en haut. Chaque case est un nucléide, coloré selon la propriété choisie.",
+        "controlArea": "La zone de contrôle choisit la coloration, affiche les données du nucléide sélectionné, ouvre un prédicteur de valeurs Q et un recensement des nucléides stables, et filtre par demi-vie.",
+        "interactionHint": "Placez le focus sur la carte et utilisez les flèches pour avancer d'un neutron ou d'un proton à la fois ; plus et moins zooment."
+      },
+      "currentDetailsPattern": "Coloré selon : {{coloring}}. Sélection : {{label}}, {{z}} protons, {{n}} neutrons, {{decay}}.",
+      "controls": {
+        "map": "Carte des nucléides",
+        "mapHelp": "Les flèches déplacent la sélection d'un neutron ou d'un proton à la fois. Plus et moins zooment.",
+        "selectionPattern": "Sélection : {{label}}, {{z}} protons, {{n}} neutrons, {{decay}}.",
+        "coloring": "Colorer selon",
+        "zoom": "Zoom",
+        "halfLifeThreshold": "Seuil de demi-vie"
+      }
+    },
+    "bindingEnergy": {
+      "screenSummary": {
+        "playArea": "La zone de jeu trace l'énergie de liaison par nucléon en fonction du nombre de masse pour chaque nucléide de masse connue, ou l'écart mesure moins formule de masse en fonction de N ou de Z.",
+        "controlArea": "La zone de contrôle choisit le graphique, règle ou ajuste les cinq coefficients de la formule de masse, et calcule l'énergie libérée par fission ou par fusion.",
+        "interactionHint": "Placez le focus sur le graphique et parcourez les nucléides avec les flèches ; cherchez les bosses aux nombres magiques dans les graphiques d'écart."
+      },
+      "currentDetailsPattern": "Sélection : {{label}}, énergie de liaison par nucléon {{value}} MeV. La formule de masse s'écarte des masses mesurées de {{rms}} MeV en moyenne.",
+      "controls": {
+        "cursor": "Curseur de nucléide",
+        "cursorHelp": "Les flèches gauche et droite changent de nombre de masse ; haut et bas parcourent les isobares d'un même nombre de masse."
+      }
+    },
+    "shells": {
+      "screenSummary": {
+        "playArea": "La zone de jeu trace les énergies de séparation des nucléons, une ligne par élément ou par nombre de neutrons. La ligne du nucléide sélectionné est mise en évidence.",
+        "controlArea": "La zone de contrôle choisit la séparation d'un ou de deux nucléons, neutrons ou protons, et affiche la valeur du nucléide sélectionné et la chute jusqu'au suivant.",
+        "interactionHint": "Avec les flèches, suivez une ligne et cherchez les chutes brusques après 8, 20, 28, 50, 82 et 126."
+      },
+      "currentDetailsPattern": "Sélection : {{label}}, énergie de séparation {{value}} MeV.",
+      "controls": {
+        "chart": "Graphique des énergies de séparation",
+        "chartHelp": "Les flèches déplacent entre les points : gauche et droite le long d'une ligne, haut et bas vers les lignes voisines."
+      }
+    },
+    "isobars": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre les isobares d'un nombre de masse : excès de masse en fonction du nombre de protons, avec les paraboles de masse et une flèche pour chaque désintégration bêta permise.",
+        "controlArea": "La zone de contrôle choisit le nombre de masse et liste les isobares bêta-stables et les éventuelles désintégrations double bêta.",
+        "interactionHint": "Changez le nombre de masse avec le curseur ou les boutons rapides ; comparez les nombres de masse pairs et impairs."
+      },
+      "currentDetailsPattern": "Nombre de masse {{a}}. Bêta-stables : {{stable}}.",
+      "controls": {
+        "chart": "Parabole de masse des isobares",
+        "chartHelp": "Les flèches gauche et droite passent à l'isobare voisin.",
+        "massNumberQuickPickPattern": "Nombre de masse {{a}}"
+      }
+    },
+    "halfLives": {
+      "screenSummary": {
+        "playArea": "La zone de jeu trace des demi-vies : toutes, en fonction du nombre de masse ou de la distance à la vallée, les droites de Geiger–Nuttall des émetteurs alpha, ou la règle de Sargent pour les émetteurs bêta.",
+        "controlArea": "La zone de contrôle choisit la vue et l'échelle, et affiche les données du nucléide sélectionné.",
+        "interactionHint": "Passez à l'échelle linéaire puis revenez pour voir ce que révèle une échelle logarithmique."
+      },
+      "currentDetailsPattern": "Sélection : {{label}}, demi-vie {{halfLife}}.",
+      "controls": {
+        "chart": "Graphique des demi-vies",
+        "chartHelp": "Les flèches vont au nucléide le plus proche dans cette direction."
+      }
+    },
+    "decayChains": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre une famille radioactive naturelle sur la carte des nucléides et l'activité de chaque membre au cours du temps, ou les rendements de fission et la chaîne bêta d'un nombre de masse.",
+        "controlArea": "La zone de contrôle choisit la famille, le temps écoulé, ou le noyau fissile et le nombre de masse.",
+        "interactionHint": "Faites glisser le curseur de temps pour voir chaque activité de la chaîne rejoindre celle du parent : l'équilibre séculaire."
+      },
+      "currentDetailsPattern": "Temps {{time}} après la formation de l'échantillon, famille de {{parent}}.",
+      "controls": {
+        "chainChart": "Chaîne de désintégration",
+        "chainChartHelp": "Les flèches se déplacent le long de la chaîne.",
+        "timeSlider": "Temps",
+        "massNumberSlider": "Nombre de masse des produits de fission",
+        "massNumberQuickPickPattern": "Nombre de masse {{a}}"
+      }
+    }
+  },
+  "preferences": {
+    "title": "Simulation",
+    "showEquations": "Afficher les équations"
   }
 }
