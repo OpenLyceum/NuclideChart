@@ -85,7 +85,8 @@ Formulas, data and their sources are in [`doc/model.md`](doc/model.md). Architec
 
 ## Compliance carve-outs
 
-None. This sim follows the template, the compliance audit and the skill probes without approved deviations.
+- `biome.json`: excludes `src/common/model/data/`, the IAEA Live Chart of Nuclides snapshot written by `npm run fetch-data`.
+- `fetch-data`: takes a new snapshot of the IAEA Live Chart of Nuclides (`scripts/data/fetch-nuclides.ts`; needs network).
 
 ## Commands
 
