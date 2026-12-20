@@ -1,9 +1,23 @@
-# Nuclide Chart — model
+# Nuclide Chart — Model
 
-What the sim computes and from which data. All data come from the IAEA Live Chart of Nuclides snapshot in
-`src/common/model/data/` (see `CREDITS.md`). Energies are in keV in the data and in MeV on screen.
+See [implementation notes](implementation-notes.md) for the data pipeline and numerical safeguards.
 
-## Data
+## Overview
+
+Select a ground state on **Chart** and follow it across **Binding Energy** (binding curves,
+mass fits and energy release), **Shells** (separation energies), **Isobars** (β transitions)
+and **Half-Lives** (decay trends). **Decay Chains** has its own choice of series or fission
+system. The initial selection is Fe-56. Magic-number guides start on.
+
+## Data and map controls
+
+The [IAEA Live Chart](https://www-nds.iaea.org/livechart/) snapshot retrieved **2026-11-12**
+contains 3,386 ground states. The ground-state file also records an extraction date of
+2023-10-18. Masses come from AME2020, half-lives and modes from ENSDF and NUBASE2020.
+The map starts at 1× zoom (maximum 16×), coloured by decay mode. Other colourings show
+half-life, B/A, mass-formula residual, abundance, measurement status, quadrupole moment or spin.
+The optional half-life filter starts off, with a threshold of Earth's age adjustable from
+1 to 10²⁵ s. It dims shorter and unknown half-lives and exempts states classified as stable.
 
 | Quantity | Column | Notes |
 |---|---|---|
@@ -17,22 +31,32 @@ What the sim computes and from which data. All data come from the IAEA Live Char
 | Fission yields | `independent_fy`, `cumulative_fy` | per fission; U-235 and Pu-239 thermal, U-238 fast; sum of independent yields ≈ 2 |
 
 **Stability.** ENSDF "STABLE" gives 244 nuclides (140 even–even, 52 even-Z/odd-N, 48 odd-Z/even-N, 4 odd–odd).
-Adding everything with t½ > 10¹⁵ y gives 271 (161, 55, 50, 5). Ta-180m, the only odd–odd isomer found in nature,
-is an excited state and not counted.
+The effective definition also accepts t½ > 10¹⁵ y except upper limits. This gives 271 (161, 55, 50, 5). The census excludes isomers such as Ta-180m.
 
-## Mass formula (Binding Energy, Chart residual colouring, valley line)
+## Binding Energy and the valley of stability
+
+Ni-62 leads the measured B/A ranking at 8.7946 MeV, followed by Fe-58 and Fe-56.
+The semi-empirical formula models total binding in MeV.
 
     B(Z, A) = a_V A − a_S A^(2/3) − a_C Z(Z−1)/A^(1/3) − a_A (A−2Z)²/A + δ,
     δ = +a_P A^(−3/4) (even–even), 0 (odd A), −a_P A^(−3/4) (odd–odd)
 
-- **Krane's coefficients (the textbook's):** a_V = 15.5, a_S = 16.8, a_C = 0.72, a_A = 23, a_P = 34 MeV.
-- **The least-squares fit** to the 2,484 measured masses with A ≥ 16 gives 15.41, 16.86, 0.695, 22.50 and
-  32.2 MeV, with an RMS residual of 3.32 MeV (Krane's set: 9.2 MeV). B is linear in the coefficients, so the
-  fit solves the 5 × 5 normal equations exactly.
+The default fit minimizes the sum of squared **total** binding residuals for the 2,484
+non-estimated entries with binding data and A ≥ 16. All terms start enabled. The resulting
+RMS residual is 3.32 MeV. The Krane preset provides a separate comparison.
+
+| Coefficient (MeV) | Default fit, rounded | Slider | Krane |
+|---|---:|---:|---:|
+| Volume | 15.41 | 10–20 | 15.5 |
+| Surface | 16.86 | 10–25 | 16.8 |
+| Coulomb | 0.695 | 0.4–1 | 0.72 |
+| Asymmetry | 22.50 | 10–35 | 23 |
+| Pairing | 32.2 | 0–60 | 34 |
+
 - **The valley of stability:** Z_valley(A) = (4a_A + a_C A^(−1/3)) / (8a_A/A + 2a_C A^(−1/3)), which gives
-  91.6 at A = 238.
-- **The residual** B_measured − B_formula peaks at N, Z = 28, 50, 82 and 126. These peaks are the shell
-  closures.
+  91.6 at A = 238 with Krane’s coefficients.
+- **The residual** B_measured − B_formula shows extra binding near shell closures,
+  including Sn-132 and Pb-208.
 
 ## Q values (Chart Q-value dialog)
 
@@ -42,18 +66,17 @@ From atomic mass excesses (the electrons are already included):
     Q_EC = Δ(Z, N) − Δ(Z−1, N+1)               Q_β⁺ = Q_EC − 2mₑc²
     Q_ββ = Δ(Z, N) − Δ(Z+2, N−2)               Q_p = −S_p,  Q_n = −S_n
 
-The sim's Q values agree with the API's tabulated `qa`, `qbm` and `qec` to within 1.1 keV for every nuclide.
-Each channel is labelled with one of three verdicts:
-- *allowed, observed*: Q > 0 and ENSDF lists the mode.
-- *allowed, not observed*: Q > 0 but the decay is too slow (tunnelling, spin-forbidden β, or a faster
-  competing mode). Example: double-β decay of U-238.
-- *forbidden*: Q ≤ 0.
+For proton and neutron emission the predictor negates the tabulated separation energies.
+The positron correction uses mₑc² = 510.99895 keV. Positive Q is classified by whether a
+matching branch code appears in the snapshot. For instance U-238 double β⁻ has positive Q
+but no matching entry. Q ≤ 0 is forbidden. A missing required mass or separation energy
+gives a fourth verdict, unknown.
 
 ## Separation energies (Shells)
 
     S_n = B(Z, N) − B(Z, N−1)    S₂ₙ = B(Z, N) − B(Z, N−2)    (and the proton analogues)
 
-S₂ₙ cancels the pairing zig-zag. The drops just past the magic numbers are:
+The screen starts on S₂ₙ with estimates hidden. Comparing like parity suppresses the pairing zigzag. The drops just past the magic numbers are:
 
 | From → to | Drop (MeV) |
 |---|---|
@@ -61,33 +84,47 @@ S₂ₙ cancels the pairing zig-zag. The drops just past the magic numbers are:
 | Sn-132 → Sn-134 | 6.5 |
 | Pb-208 → Pb-210 | 5.0 |
 
-A nuclide is particle-bound when S_n, S_p, S₂ₙ and S₂ₚ are all positive. O-26 has S_n > 0 but S₂ₙ < 0, so it
+The drip-line overlay requires positive tabulated Sₙ and Sₚ. It also requires positive
+S₂ₙ and S₂ₚ wherever calculable. O-26 has S_n > 0 but S₂ₙ < 0, so it
 is not bound.
 
 ## Isobars
 
+The mass control covers A = 1–294 and follows the selection.
+
 - **Parabolas.** For each A, Δ(Z) of the measured isobars within 5 charge units of Z_valley is fitted with a
   parabola: one for odd A, and separate ones for even–even and odd–odd for even A.
-- **Allowed steps.** Single-β steps are allowed when the neighbour is lighter. An isobar with both
-  neighbours heavier is β-stable, and gets a double-β arrow when the isobar two steps away is lighter.
+- **Allowed steps.** Single-β steps are allowed when the neighbour is lighter. With no downhill single step,
+  a state is counted as β-stable if both neighbours are known or it lies less than three
+  charge units from the valley. Only then are downhill double β⁻ and double capture shown.
 - **Results.**
   - Ge-76 → Se-76 has Q = 2.039 MeV.
-  - Te-130 and Xe-136 decay only by double β.
+  - Te-130 and Xe-136 have downhill double β⁻ steps but no downhill single β step.
   - No A from 1 to 260 has two neighbouring β-stable isobars (Mattauch's rule, mass-based).
 
-## Half-life systematics
+## Half-Lives
 
-- **Geiger–Nuttall.** The partial α half-life is t½ / (α fraction), for even–even emitters with a measured
-  half-life and measured masses. log₁₀ t½ is fitted against Q_α^(−1/2) for each element.
-  - R² > 0.99 for Po through Cf.
+The initial plot uses a logarithmic time scale against A. Switch to a linear scale or plot
+against distance from the valley. Both decay fits require an unqualified positive half-life,
+a measured parent mass, positive Q and a known positive branch fraction. Partial half-life
+is total half-life divided by that fraction.
+
+- **Geiger–Nuttall.** For even–even α emitters, log₁₀ of partial half-life in seconds
+  is fitted against Q_α^(−1/2) in MeV^(−1/2) for each element.
+  - Among even Z from Po through Cf, radon has R² ≈ 0.985 and the others exceed 0.99.
   - Po-212 (Q 8.954 MeV) and Th-232 (Q 4.082 MeV) differ by 24.2 orders of magnitude.
-- **Sargent.** Fitting log t½(β⁻) against log Q_β⁻ over 965 emitters gives a slope of −5.6. The guide value
+- **Sargent.** Fitting log partial t½(β⁻) against log Q_β⁻ over 965 emitters gives a slope of −5.6. The guide value
   is about −5 for allowed decays; forbidden decays sit far above the line.
-- **Age of the Earth.** 4.54 × 10⁹ y (Dalrymple 2001). 25 radioactive ground states have longer half-lives.
+- **Age of the Earth.** 4.54 × 10⁹ y (Dalrymple 2001). 25 ground states with measured radioactive half-lives have longer half-lives.
 
-## Decay chains
+## Decay Chains
 
-- **Tracing.** Every branch ≥ 0.01 % is followed. Delayed-particle percentages are subtracted from their
+The series starts at U-238 and one billion years. A logarithmic slider spans 1 s to 30 billion
+years. The fission view starts with thermal U-235 and A = 137 (range 66–172). The mass-yield
+curve sums independent yields over Z and level. The selected isobar list also gives cumulative
+yields, which include feeding from other products.
+
+- **Tracing.** The model follows supported branches ≥ 0.01 % with known daughters. Delayed-particle percentages are subtracted from their
   parent β branch, and the remaining fractions are renormalized.
 - **The four series** come out with A mod 4 = 0 (Th-232), 1 (Np-237), 2 (U-238) and 3 (U-235).
   - Th-234 β⁻ feeds Pa-234m (1.16 min). Its 0.16 % IT branch reaches Pa-234.
@@ -99,22 +136,21 @@ is not bound.
 
     c_ij = Σ_p f_pi λ_p c_pj / (λ_i − λ_j)  (j ≠ i),     c_ii = N_i(0) − Σ_(j≠i) c_ij.
 
-The coefficients are computed once, so any time is evaluated directly however stiff the chain is (λ spans
-about 10²¹ in the U-238 series).
-- **Degenerate λ.** A λ equal to an ancestor's is nudged by one part in 10⁶ for the coefficient.
-- **Rounding.** The cancellation error is about 10⁻¹⁶ of the parent amount, below the plot's 10⁻⁶ floor.
-- **Tests.** The two-member closed form, atom conservation to 10⁻⁹ at all times, and secular equilibrium of
-  every U-238 daughter to within 1 % after 10 Myr.
+Start with one unit of parent and no daughters. Activity is λᵢNᵢ, where λᵢ = ln 2 / t½
+for a radioactive state and zero for a stable end. Precomputed coefficients let the time
+slider evaluate each population directly.
 
-**Dating clock.** age = ln(1 + N_end/N_parent)/λ_parent. This is exact once the intermediates are in
-equilibrium; at 1 Gy it reads 1.00 Gy.
+**Dating clock.** The displayed age is ln(1 + N_end/N_parent)/λ_parent, summing stable
+ends. It assumes a closed sample and neglects atoms still in intermediate states. It can
+underestimate the elapsed time while daughters accumulate.
 
 ## Energy release
 
-- **Fission.** U-235 + n → light + heavy + 2n, with each fragment taken at the end of its β⁻ chain (the
-  most bound isobar), so Q includes the fragments' β decays.
+- **Fission.** U-235 + n → light + heavy + 2n, with light A from 72 to 117 (default 95).
+  The model approximates the ends of the β⁻ chains by the largest measured B/A for each mass
+  number. The mass balance therefore includes subsequent decay energy.
   - For A = 95 + 139 (Mo-95 + La-139), Q = 207.8 MeV.
-  - The curve estimate is (fragment B/A − U-235 B/A) × 235 = 0.897 MeV × 235 ≈ 211 MeV.
+  - The curve estimate is (nucleon-weighted fragment B/A − U-235 B/A) × 235 = 0.897 MeV × 235 ≈ 211 MeV.
 - **Fusion.** Q = Σ Δ(reactants) − Σ Δ(products):
 
 | Reaction | Q (MeV) |
@@ -126,15 +162,20 @@ equilibrium; at 1 Gy it reads 1.00 Gy.
 
   The last shows that fusing past iron can still release energy.
 
-## Things students can find
+## Simplifications and assumptions
 
-- **"Iron is the most tightly bound."** Ni-62 (8.7946 MeV) > Fe-58 > Fe-56, on the Binding Energy peak
-  zoom.
-- **"Heavier means less stable."** Te-128 (7.7 × 10²⁴ y) and Bi-209 sit far above lighter radioactive
-  nuclides.
-- **"After two half-lives it's all gone."** The Decay Chains activity plot shows that half-lives span
-  10⁻²¹ s to 10²⁴ y.
-- **"Radioactive means man-made."** The half-life filter at the age of the Earth leaves K-40, Rb-87, U-235,
-  U-238, Th-232 and others.
-- **"Magic numbers are a theory thing."** The residual colouring and the S₂ₙ cliffs show them in the
-  measured masses.
+The chart shows evaluated ground states and a few selected levels. At most three branch codes
+are stored per ground state. Absence from that list cannot establish that a channel never
+occurs. The Q test ignores transition rates and barriers. The smooth mass formula omits shell
+structure. The chain solver follows a reduced network, and its dating estimate has no initial
+daughter or material-loss correction.
+
+## References
+
+- [IAEA Nuclear Data Section, Live Chart of Nuclides](https://www-nds.iaea.org/livechart/),
+  including ENSDF levels and evaluated fission yields. All three tables were retrieved on
+  2026-11-12. See [credits](../CREDITS.md) for the AME2020 and NUBASE2020 papers and
+  [the snapshot script](../scripts/data/fetch-nuclides.ts) for refresh instructions.
+- [Mass formula](../src/common/model/massFormula.ts) for the Krane parameterization.
+  [Nuclear constants](../src/common/model/NuclearConstants.ts) records the CODATA 2018 electron
+  rest energy, a 365.25-day year and the Dalrymple (2001) Earth-age reference.

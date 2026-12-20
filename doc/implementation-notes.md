@@ -1,24 +1,28 @@
-# Implementation Notes — Nuclide Chart
+# Nuclide Chart — Implementation Notes
 
-Nuclide Chart is an original six-screen SceneryStack simulation. The nuclear model and data sources
-are documented in [model.md](model.md); acknowledgements are in [CREDITS.md](../CREDITS.md).
+See [the model](model.md) for equations and snapshot results and [credits](../CREDITS.md)
+for data acknowledgements.
 
-## Bootstrap and screen ownership
-
-The first import in `src/main.ts` is `./brand.js`. Its dependency chain initializes the framework,
-assertions, splash screen and brand before constructing the simulation. Keep this order.
+## Architecture
 
 `main.ts` constructs one `SharedModel` and passes it to Chart (`src/chart/`), Binding Energy
 (`src/binding-energy/`), Shells (`src/shells/`), Isobars (`src/isobars/`), Half-Lives
-(`src/half-lives/`), and Decay Chains (`src/decay-chains/`), in that order. Each screen owns a
-model, view, screen summary and keyboard-help class in its screen folder. Screen icons are Scenery
-nodes created by `src/common/NuclideChartScreenIcons.ts` for both the home screen and navigation
-bar.
+(`src/half-lives/`), and Decay Chains (`src/decay-chains/`), in that order.
 
 `SharedModel` holds the selected nuclide (initially Fe-56), magic-number visibility, and the stability
 definition. Selecting a nuclide persists across screens. Every screen's Reset All also resets this
-shared state. Screen models implement `TModel`; their `step()` methods do not advance physical time.
-The Decay Chains time slider evaluates the Bateman solution at the requested time directly.
+shared state. The Decay Chains parent and elapsed time are separate controls.
+
+## Key design decisions
+
+- On Isobars, changing A selects the most bound measured isobar, falling back to the first
+  table entry. The reverse link only changes the selection when A differs. Otherwise clicking
+  another nuclide of the same A would immediately undo the click.
+- `fittedMassFormula.ts` computes one baseline. Keep the Binding Energy sliders local.
+  Chart residuals, the valley overlays, Isobars and Half-Lives use the baseline even after
+  a student refits. The solver forms normal equations for enabled terms only.
+- Map colours, census and isobar markers follow the shared stability definition.
+  Mass-based β stability and the branch graph answer separate questions.
 
 ## Frozen nuclear data
 
@@ -38,26 +42,16 @@ uses MeV, so callers convert at that boundary. Half-lives come from `half_life_s
 which can describe a resonance width. Estimated masses retain their `isSystematic` flag and are
 excluded from fits by default. Unknown values remain missing rather than becoming zero.
 
-## Scientific calculations
+## Chain numerics
 
-Pure calculation modules live in `src/common/model/` and are shared by the screen models:
+`decayChains.ts` subtracts delayed sub-branches before the 0.01% cut. A missing percentage
+counts as 100% for a lone branch and zero otherwise. Renormalize again after dropping missing
+daughters. Keep the special feed from Th-234 to Pa-234m to preserve its isomeric transition.
 
-| Module | Responsibility |
-|---|---|
-| `massFormula.ts` | Individual SEMF terms, valley of stability and least-squares coefficients |
-| `qValues.ts` | Q values from atomic mass excesses and allowed/observed decay verdicts |
-| `separationEnergies.ts` | One- and two-nucleon separation energies and particle-bound checks |
-| `isobars.ts` | Mass-parabola fitting, beta and double-beta transitions, Mattauch checks |
-| `halfLifeTrends.ts` | Geiger–Nuttall and Sargent points and fits |
-| `energyRelease.ts` | Fission and fusion Q values and binding-curve estimates |
-| `decayChains.ts` | Branch-aware graph tracing, including delayed particles and isomers |
-| `bateman.ts` | Exact branching activities as sums of exponentials |
-
-The stability definition is shared by the map colours, census and isobar markers. `ensdf` means
-no observed decay; `effective` additionally counts half-lives above 10¹⁵ years. Branch tracing
-includes branches of at least 0.01 percent and subtracts delayed-particle sub-branches from their
-inclusive beta branches. These choices affect scientific answers, so preserve them when changing
-presentation code.
+`BatemanSolution` needs parents before daughters because each row uses earlier rows.
+The screen rebuilds the solution on a chain change and reuses it on a time change.
+Nearly coincident rates get a relative nudge of 10⁻⁶ in the coefficient calculation alone.
+Exponentials use the original rates. The sum is clamped at zero to suppress negative roundoff.
 
 ## Rendering and reactive state
 
@@ -74,20 +68,7 @@ Chart frames are `pickable: false`: a stroke-only Rectangle otherwise intercepts
 its interior. Transparent filled hit rectangles provide intentional pointer targets. Dependencies
 passed to `Multilink.multilinkAny` must be unique, including shared colour Properties.
 
-Numeric UI, chart, and layout constants are centralized in `src/NuclideChartConstants.ts` (physical
-constants live in `src/common/model/NuclearConstants.ts`). `NuclideChartColors.ts` defines default
-and projector colours as well as the centralized luminance-picked `contrastTextDark` and
-`contrastTextLight` label colours used on map and chain fills (`NuclideMapNode.ts`,
-`ChainDiagramNode.ts`), keeping views free of hardcoded hex literals. Data palettes in
-`src/common/view/mapColors.ts` and those contrast choices are documented exceptions in `AGENTS.md`.
-Use `NuclideChartPanel` and `NuclideChartButtonOptions` for consistent control surfaces.
-
-## Localization, preferences and accessibility
-
-`StringManager.ts` exposes English, French and Spanish string Properties with key-parity checks.
-Screen labels, controls, help and live descriptions follow locale changes, using typed keys for
-chart colourings, decay categories, half-life views, and mass-formula terms. Layout uses bounded
-content regions and text width limits so longer translations fit.
+## Accessibility
 
 `NuclideChartPreferencesModel` owns the equation-visibility preference, initialized by the public
 `showEquations` query parameter (`src/preferences/nuclideChartQueryParameters.ts`). Its custom
@@ -101,28 +82,14 @@ contains a live `currentDetails` paragraph derived from model state. Per-screen 
 classes compose the shared `NuclideChartKeyboardHelpContent`. Isobar parity classes use different
 marker shapes as well as colours.
 
-## Validation and distribution
+## Testing
 
-Requires **Node ≥ 26**.
-
-Run `npm run lint && npm run check && npm run check:architecture && npm run check:unused && npm run build && npm test`
-before delivery (`npm run test:architecture` runs `tests/architecture.node-test.ts` and
-`tests/biome-plugins.node-test.ts`). Unit tests under `tests/model/` cover snapshot decoding, mass
-formulas, Q values, separation energies, isobars, half-life trends, energy release, decay tracing,
-Bateman solutions, pairing census, and formatting; `tests/memory-leak.test.ts` checks WeakRef/GC
-disposal of runtime-created objects.
-
-`npm run test:browser` (`tests/browser/layout.spec.ts`) checks all six screens in all three locales,
-projector mode, and the six home-screen icons. Set `FUZZ_PORT` to a free port when other simulations
-are running; `SCREENSHOT_DIR` saves visual review images. `npm run test:soak` runs the headless
-(`tests/soak/headless.soak.ts`) and browser (`tests/soak/browser.spec.ts`) memory soak suites,
-exercising real Reset-All cycles. `npm run test:fuzz` / `npm run test:fuzz:quick`
-(`tests/fuzz/fuzz.spec.ts`) exercises pointer and keyboard input with runtime assertions enabled.
-
-Vite builds a relative-path PWA in `dist/`. Workbox caches the simulation and bundled data for
-offline use. `npm run build:single` produces the alternative self-contained HTML build.
-`public/screenshots/` supplies the PWA installation previews; `assets/screenshot.png` is the
-fleet-standard chart capture consumed by Baton's catalog thumbnail generator. CI and Pages deploy
-call the reusable workflows in OpenLyceum/Baton. The catalog, org profile and workspace README are
-maintained in their own repositories, following
-[Baton's `doc/add-simulation.md`](https://github.com/OpenLyceum/Baton/blob/main/doc/add-simulation.md).
+- `tests/model/NuclideTable.test.ts` checks snapshot units, isomers and the binding peak.
+  Recheck the census, fit and trend numbers in the model document after refreshing data.
+  `tests/model/qValues.test.ts` compares computed Q values with tabulated ones, allowing
+  less than 5 keV maximum discrepancy among the comparisons.
+- `tests/model/decayChains.test.ts` checks delayed-neutron subtraction, series endpoints,
+  a two-member solution, atom conservation and secular equilibrium. Fission-yield tests
+  check the total yield, the thermal U-235 double peak and isobar ordering.
+- `tests/browser/layout.spec.ts` checks the six screens in English, French and Spanish,
+  projector rendering and home icons. Set `SCREENSHOT_DIR` to retain images for review.
