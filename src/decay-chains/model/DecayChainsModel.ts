@@ -15,7 +15,7 @@ import { DerivedProperty, NumberProperty, StringProperty, type TReadOnlyProperty
 import { Range } from "scenerystack/dot";
 import type { TModel } from "scenerystack/joist";
 import { BatemanSolution } from "../../common/model/bateman.js";
-import { type DecayChain, SERIES_PARENTS, traceChain } from "../../common/model/decayChains.js";
+import { type ChainNode, type DecayChain, SERIES_PARENTS, traceChain } from "../../common/model/decayChains.js";
 import { FISSION_SYSTEMS } from "../../common/model/FissionYields.js";
 import { SECONDS_PER_YEAR } from "../../common/model/NuclearConstants.js";
 import type { SharedModel } from "../../common/model/SharedModel.js";
@@ -83,14 +83,49 @@ export class DecayChainsModel implements TModel {
   }
 }
 
+/** A member outliving the parent by at least this factor stops the clock's atoms, as Bi-209 does after Np-237. */
+const END_POINT_HALF_LIFE_RATIO = 1000;
+
+/** The members where a chain's atoms collect: stable ones, and any that far outlive the parent. */
+export function chainEndPoints(chain: DecayChain): readonly ChainNode[] {
+  return chain.nodes.filter((node) => node.lambda * END_POINT_HALF_LIFE_RATIO <= chain.parent.lambda);
+}
+
 /**
- * The parent-to-end clock: N(stable end)/N(parent) at time t, and the age it implies, t = ln(1 + ratio)/λ,
+ * The parent-to-end clock: N(end points)/N(parent) at time t, and the age it implies, t = ln(1 + ratio)/λ,
  * which assumes every intermediate is in equilibrium and is exact once they are.
  */
 export function datingClock(chain: DecayChain, solution: BatemanSolution, t: number): { ratio: number; age: number } {
   const amounts = solution.amounts(t);
   const parent = amounts[0] ?? 0;
-  const end = chain.nodes.reduce((sum, node, i) => (node.lambda === 0 ? sum + (amounts[i] ?? 0) : sum), 0);
+  const end = chainEndPoints(chain).reduce((sum, node) => sum + (amounts[chain.nodes.indexOf(node)] ?? 0), 0);
   const ratio = parent > 0 ? end / parent : Number.POSITIVE_INFINITY;
   return { ratio, age: Math.log1p(ratio) / chain.parent.lambda };
+}
+
+/**
+ * How close the chain is to equilibrium at time t: its longest-lived intermediate, the last member to
+ * catch up, and that member's activity as a fraction of the parent's.
+ */
+export function slowestDaughter(
+  chain: DecayChain,
+  solution: BatemanSolution,
+  t: number,
+): { node: ChainNode; relativeActivity: number } | null {
+  const ends = chainEndPoints(chain);
+  const intermediates = chain.nodes.filter((member) => member !== chain.parent && !ends.includes(member));
+  const [first] = intermediates;
+  if (!first) {
+    return null;
+  }
+  const node = intermediates.reduce(
+    (slowest, candidate) => (candidate.lambda < slowest.lambda ? candidate : slowest),
+    first,
+  );
+  const activities = solution.activities(t);
+  const parentActivity = activities[0] ?? 0;
+  return {
+    node,
+    relativeActivity: parentActivity > 0 ? (activities[chain.nodes.indexOf(node)] ?? 0) / parentActivity : 0,
+  };
 }

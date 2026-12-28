@@ -29,6 +29,7 @@ import { DataCreditNode } from "../../common/view/DataCreditNode.js";
 import { formatDuration, formatValue } from "../../common/view/format.js";
 import { NuclideCardNode } from "../../common/view/NuclideCardNode.js";
 import { chartAndPanelsLayout, placeInRegion } from "../../common/view/ScreenLayout.js";
+import { timeUnitsProperty } from "../../common/view/timeUnitsProperty.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import NuclideChartColors from "../../NuclideChartColors.js";
 import {
@@ -40,7 +41,7 @@ import {
   PANEL_CONTENT_WIDTH,
   PANEL_CREDIT_WIDTH,
 } from "../../NuclideChartConstants.js";
-import { type DecayChainsModel, datingClock, QUICK_FISSION_A } from "../model/DecayChainsModel.js";
+import { chainEndPoints, type DecayChainsModel, datingClock, QUICK_FISSION_A } from "../model/DecayChainsModel.js";
 import { ActivityChartNode } from "./ActivityChartNode.js";
 import { ChainDiagramNode } from "./ChainDiagramNode.js";
 import { DecayChainsScreenSummaryContent } from "./DecayChainsScreenSummaryContent.js";
@@ -181,23 +182,25 @@ export class DecayChainsScreenView extends ScreenView {
       shiftKeyboardStep: DECAY_CHAINS_SCREEN_VIEW_SETTINGS.TIME_SLIDER_SHIFT_KEYBOARD_STEP,
       pageKeyboardStep: 1,
       accessibleName: a11y.controls.timeSliderStringProperty,
-      pdomCreateAriaValueText: (value: number | null) => (value === null ? "" : formatDuration(10 ** value)),
+      pdomCreateAriaValueText: (value: number | null) =>
+        value === null ? "" : formatDuration(10 ** value, timeUnitsProperty.value),
+      pdomDependencies: [timeUnitsProperty],
     });
     const timeTextProperty = new DerivedProperty(
-      [strings.timePatternStringProperty, model.logTimeProperty],
-      (pattern, logTime) => StringUtils.fillIn(pattern, { time: formatDuration(10 ** logTime) }),
+      [strings.timePatternStringProperty, model.logTimeProperty, timeUnitsProperty],
+      (pattern, logTime, units) => StringUtils.fillIn(pattern, { time: formatDuration(10 ** logTime, units) }),
     );
     const clockTextProperty = new DerivedProperty(
-      [strings.clockPatternStringProperty, model.solutionProperty, model.logTimeProperty],
-      (pattern, solution, logTime) => {
+      [strings.clockPatternStringProperty, model.solutionProperty, model.logTimeProperty, timeUnitsProperty],
+      (pattern, solution, logTime, units) => {
         const chain = solution.chain;
-        const end = chain.nodes.filter((x) => x.lambda === 0).map((x) => `<sup>${x.a}</sup>${x.label.split("-")[0]}`);
+        const end = chainEndPoints(chain).map((x) => `<sup>${x.a}</sup>${x.label.split("-")[0]}`);
         const clock = datingClock(chain, solution, 10 ** logTime);
         return StringUtils.fillIn(pattern, {
           end: end.join(" + "),
           parent: `<sup>${chain.parent.a}</sup>${chain.parent.label.split("-")[0]}`,
           ratio: formatValue(clock.ratio, DECAY_CHAINS_SCREEN_VIEW_SETTINGS.RATIO_FORMAT_VALUE_DIGITS),
-          age: formatDuration(clock.age),
+          age: formatDuration(clock.age, units),
         });
       },
     );

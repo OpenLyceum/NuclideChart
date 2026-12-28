@@ -72,6 +72,8 @@ export function fissionRelease(lightA: number, table: NuclideTable = NUCLIDE_TAB
 export type FusionReaction = {
   readonly key: string;
   readonly markup: string;
+  /** True for the pp chain, whose markup shows only its net result and so needs a note. */
+  readonly isPPChain?: boolean;
   readonly reactants: readonly (readonly [string, number])[];
   readonly products: readonly (readonly [string, number])[];
 };
@@ -118,7 +120,8 @@ export const FUSION_REACTIONS: readonly FusionReaction[] = [
   },
   {
     key: "pp",
-    markup: "4 <sup>1</sup>H → <sup>4</sup>He (pp chain, net)",
+    markup: "4 <sup>1</sup>H → <sup>4</sup>He",
+    isPPChain: true,
     reactants: [["H-1", 4]],
     products: [["He-4", 1]],
   },

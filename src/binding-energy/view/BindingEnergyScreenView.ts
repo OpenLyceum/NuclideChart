@@ -15,7 +15,7 @@ import { GridBox, HBox, Node, RichText, Text, VBox } from "scenerystack/scenery"
 import { ResetAllButton } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { AquaRadioButtonGroup, Checkbox, ComboBox, HSlider, RectangularPushButton } from "scenerystack/sun";
-import { FUSION_REACTIONS } from "../../common/model/energyRelease.js";
+import { FUSION_REACTIONS, type FusionReaction } from "../../common/model/energyRelease.js";
 import { MASS_FORMULA_TERMS, type MassFormulaTerm } from "../../common/model/massFormula.js";
 import {
   FLAT_RECTANGULAR_BUTTON_OPTIONS,
@@ -251,7 +251,7 @@ export class BindingEnergyScreenView extends ScreenView {
         f ? StringUtils.fillIn(pattern, { light: nuclideMarkup(f.light), heavy: nuclideMarkup(f.heavy) }) : "",
       ),
     );
-    const fissionEstimate = label(
+    const fissionEstimate = new RichText(
       new DerivedProperty([strings.energy.estimatePatternStringProperty, fission], (pattern, f) =>
         f
           ? StringUtils.fillIn(pattern, {
@@ -261,8 +261,7 @@ export class BindingEnergyScreenView extends ScreenView {
             })
           : "",
       ),
-      PANEL_CONTENT_WIDTH,
-      FONTS.SMALL,
+      { font: FONTS.SMALL, fill: NuclideChartColors.textColorProperty, lineWrap: PANEL_CONTENT_WIDTH },
     );
     const fissionQ = label(
       new DerivedProperty([strings.energy.qPatternStringProperty, fission], (pattern, f) =>
@@ -294,17 +293,21 @@ export class BindingEnergyScreenView extends ScreenView {
       ],
     });
 
+    const reactionName = (reaction: FusionReaction): TReadOnlyProperty<string> =>
+      new DerivedProperty([strings.energy.ppChainPatternStringProperty], (pattern) =>
+        reaction.isPPChain ? StringUtils.fillIn(pattern, { reaction: reaction.markup }) : reaction.markup,
+      );
     const reactionBox = new ComboBox(
       model.fusionReactionIndexProperty,
       FUSION_REACTIONS.map((reaction, i) => ({
         value: i,
         createNode: () =>
-          new RichText(reaction.markup, {
+          new RichText(reactionName(reaction), {
             font: FONTS.LABEL,
             fill: LIGHT_SURFACE_TEXT_FILL,
             maxWidth: BINDING_ENERGY_SCREEN_VIEW_SETTINGS.REACTION_BOX_MAX_WIDTH,
           }),
-        accessibleName: reaction.markup.replace(/<\/?sup>/g, ""),
+        accessibleName: new DerivedProperty([reactionName(reaction)], (markup) => markup.replace(/<\/?sup>/g, "")),
       })),
       listParent,
       { ...NUCLIDE_CHART_COMBO_BOX_OPTIONS, accessibleName: strings.energy.reactionStringProperty },

@@ -101,6 +101,8 @@ The mass control covers A = 1–294 and follows the selection.
   - Ge-76 → Se-76 has Q = 2.039 MeV.
   - Te-130 and Xe-136 have downhill double β⁻ steps but no downhill single β step.
   - No A from 1 to 260 has two neighbouring β-stable isobars (Mattauch's rule, mass-based).
+    With "half-life over 10¹⁵ years" counted as stable, V-50, Cd-113 and Te-123 count as stable beside a
+    stable neighbour: their β decay is allowed but extremely slow.
 
 ## Half-Lives
 
@@ -140,9 +142,10 @@ Start with one unit of parent and no daughters. Activity is λᵢNᵢ, where λ�
 for a radioactive state and zero for a stable end. Precomputed coefficients let the time
 slider evaluate each population directly.
 
-**Dating clock.** The displayed age is ln(1 + N_end/N_parent)/λ_parent, summing stable
-ends. It assumes a closed sample and neglects atoms still in intermediate states. It can
-underestimate the elapsed time while daughters accumulate.
+**Dating clock.** The displayed age is ln(1 + N_end/N_parent)/λ_parent. The end points are the stable
+members and any that outlive the parent at least 1000 times over: in the Np-237 series, atoms collect in
+Bi-209 (2 × 10¹⁹ y), so it counts beside Tl-205. The clock assumes a closed sample and neglects atoms
+still in intermediate states, so it underestimates the elapsed time while daughters accumulate.
 
 ## Energy release
 

@@ -14,7 +14,8 @@ import { StringManager } from "../../i18n/StringManager.js";
 import NuclideChartColors from "../../NuclideChartColors.js";
 import { FONTS } from "../../NuclideChartConstants.js";
 import type { Nuclide } from "../model/NuclideTable.js";
-import { formatFixed } from "./format.js";
+import { formatFixed, formatHalfLifeText } from "./format.js";
+import { timeUnitsProperty } from "./timeUnitsProperty.js";
 
 /** ENSDF decayProperty-mode codes → display symbols. */
 const MODE_SYMBOLS: Readonly<Record<string, string>> = {
@@ -103,8 +104,9 @@ export class NuclideCardNode extends VBox {
       },
     );
     const halfLifeProperty = new DerivedProperty(
-      [card.stableStringProperty, card.noDataStringProperty, nuclideProperty],
-      (stable, none, nuclide) => (nuclide.isStable ? stable : nuclide.halfLifeText || none),
+      [card.stableStringProperty, card.noDataStringProperty, nuclideProperty, timeUnitsProperty],
+      (stable, none, nuclide, timeUnits) =>
+        nuclide.isStable ? stable : formatHalfLifeText(nuclide.halfLifeText, timeUnits) || none,
     );
     const decayProperty = new DerivedProperty(
       [card.noDecayDataStringProperty, card.noDataStringProperty, nuclideProperty],

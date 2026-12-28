@@ -86,14 +86,36 @@ const TIME_UNITS: readonly (readonly [number, string])[] = [
   [1e-21, "zs"],
 ];
 
+/** Symbols of the units whose abbreviation depends on the language; the SI ones do not. */
+export type TimeUnitSymbols = { readonly y: string; readonly d: string; readonly h: string };
+
+const ENGLISH_TIME_UNITS: TimeUnitSymbols = { y: "y", d: "d", h: "h" };
+
+function localizeUnit(symbol: string, units: TimeUnitSymbols): string {
+  return symbol === "y" || symbol === "d" || symbol === "h" ? units[symbol] : symbol;
+}
+
+/**
+ * A half-life as the snapshot states it, made readable: "2.144E+6 y" becomes "2.144 × 10⁶ y", with the
+ * unit in the reader's language. Limits (">") and widths ("Γ") are kept.
+ */
+export const formatHalfLifeText = (text: string, units: TimeUnitSymbols = ENGLISH_TIME_UNITS): string =>
+  text
+    .replace(/E\+?(-?\d+)/, (_match, exponent: string) => ` × 10${superscript(Number(exponent))}`)
+    .replace(/ (y|d|h)$/, (_match, symbol: string) => ` ${localizeUnit(symbol, units)}`);
+
 /** A duration in seconds in the largest unit that keeps the number ≥ 1: "4.47 × 10⁹ y", "6.01 h", "294 ns". */
-export const formatDuration = (seconds: number, digits: number = FORMAT_SETTINGS.DEFAULT_DIGITS): string => {
+export const formatDuration = (
+  seconds: number,
+  units: TimeUnitSymbols = ENGLISH_TIME_UNITS,
+  digits: number = FORMAT_SETTINGS.DEFAULT_DIGITS,
+): string => {
   if (!Number.isFinite(seconds) || seconds <= 0) {
     return "—";
   }
   for (const [unit, symbol] of TIME_UNITS) {
     if (seconds >= unit) {
-      return `${formatValue(seconds / unit, digits)} ${symbol}`;
+      return `${formatValue(seconds / unit, digits)} ${localizeUnit(symbol, units)}`;
     }
   }
   const [unit, symbol] = TIME_UNITS[TIME_UNITS.length - 1] as readonly [number, string];

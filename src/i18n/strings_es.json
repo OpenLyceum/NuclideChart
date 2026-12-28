@@ -60,6 +60,11 @@
       "mapTitle": "Carta de nucleidos",
       "moveOnMap": "Avanzar un neutrón (izquierda, derecha) o un protón (arriba, abajo)",
       "zoom": "Acercar o alejar"
+    },
+    "timeUnits": {
+      "y": "a",
+      "d": "d",
+      "h": "h"
     }
   },
   "chart": {
@@ -172,7 +177,8 @@
       "estimatePattern": "Según la curva: Δ(B/A) ≈ {{gain}} MeV × {{count}} nucleones ≈ {{energy}} MeV",
       "qPattern": "Según las masas: Q = {{value}} MeV",
       "bindingGainPattern": "Ganancia de energía de enlace: {{value}} MeV",
-      "reaction": "Reacción"
+      "reaction": "Reacción",
+      "ppChainPattern": "{{reaction}} (cadena pp, neta)"
     },
     "cursor": {
       "readoutPattern": "{{label}}: B/A = {{value}} MeV",
@@ -220,7 +226,7 @@
     },
     "stablePattern": "Beta-estables: {{list}}",
     "doubleBetaPattern": "Solo doble β: {{list}}",
-    "mattauch": "Regla de Mattauch: dos isóbaros vecinos nunca son ambos estables.",
+    "mattauch": "Regla de Mattauch: de dos isóbaros vecinos, uno siempre puede decaer por β. V-50, Cd-113 y Te-123 lo hacen demasiado despacio para notarlo, así que ellos y un vecino pueden contar ambos como estables.",
     "oddAHint": "A impar: una sola parábola, así que normalmente un solo isóbaro estable.",
     "evenAHint": "A par: el apareamiento reparte los isóbaros en dos parábolas; puede haber dos o tres isóbaros estables, nunca vecinos.",
     "none": "ninguno"
@@ -380,14 +386,15 @@
         "controlArea": "El área de control elige la serie, el tiempo transcurrido, o el núcleo que se fisiona y el número másico.",
         "interactionHint": "Arrastre el deslizador de tiempo para ver cómo cada actividad de la cadena alcanza la del padre: el equilibrio secular."
       },
-      "currentDetailsPattern": "Tiempo {{time}} desde la formación de la muestra, serie de {{parent}}.",
+      "currentDetailsPattern": "Tiempo {{time}} desde la formación de la muestra, serie de {{parent}}. El cociente de {{end}} a {{parent}} es {{ratio}}, lo que da una edad de {{age}}.",
       "controls": {
         "chainChart": "Cadena de desintegración",
         "chainChartHelp": "Las flechas se mueven a lo largo de la cadena.",
         "timeSlider": "Tiempo",
         "massNumberSlider": "Número másico de los productos de fisión",
         "massNumberQuickPickPattern": "Número másico {{a}}"
-      }
+      },
+      "slowestDaughterPattern": "El descendiente más lento, {{daughter}}, tiene el {{percent}} por ciento de la actividad del padre."
     }
   },
   "preferences": {

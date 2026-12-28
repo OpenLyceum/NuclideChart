@@ -29,9 +29,10 @@ import {
 } from "../../common/NuclideChartControlOptions.js";
 import { NuclideChartPanel } from "../../common/NuclideChartPanel.js";
 import { DataCreditNode } from "../../common/view/DataCreditNode.js";
-import { formatDuration } from "../../common/view/format.js";
+import { formatDuration, formatHalfLifeText } from "../../common/view/format.js";
 import { NuclideCardNode } from "../../common/view/NuclideCardNode.js";
 import { chartStripAndPanelsLayout, placeInRegion } from "../../common/view/ScreenLayout.js";
+import { timeUnitsProperty } from "../../common/view/timeUnitsProperty.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import NuclideChartColors from "../../NuclideChartColors.js";
 import {
@@ -248,8 +249,9 @@ export class ChartScreenView extends ScreenView {
       strings.filter.enabledStringProperty,
       CHART_SCREEN_VIEW_SETTINGS.HALF_LIFE_FILTER_ENABLED_CHECKBOX_MAX_WIDTH,
     );
-    const thresholdTextProperty = new DerivedProperty([model.halfLifeThresholdProperty], (log) =>
-      formatDuration(10 ** log),
+    const thresholdTextProperty = new DerivedProperty(
+      [model.halfLifeThresholdProperty, timeUnitsProperty],
+      (log, units) => formatDuration(10 ** log, units),
     );
     const thresholdSlider = new HSlider(model.halfLifeThresholdProperty, model.halfLifeThresholdProperty.range, {
       ...NUCLIDE_CHART_SLIDER_OPTIONS,
@@ -261,7 +263,9 @@ export class ChartScreenView extends ScreenView {
       shiftKeyboardStep: CHART_SCREEN_VIEW_SETTINGS.THRESHOLD_SLIDER_SHIFT_KEYBOARD_STEP,
       pageKeyboardStep: CHART_SCREEN_VIEW_SETTINGS.THRESHOLD_SLIDER_PAGE_KEYBOARD_STEP,
       accessibleName: a11y.controls.halfLifeThresholdStringProperty,
-      pdomCreateAriaValueText: (value: number | null) => (value === null ? "" : formatDuration(10 ** value)),
+      pdomCreateAriaValueText: (value: number | null) =>
+        value === null ? "" : formatDuration(10 ** value, timeUnitsProperty.value),
+      pdomDependencies: [timeUnitsProperty],
     });
     thresholdSlider.addMajorTick(
       Math.log10(AGE_OF_EARTH_S),
@@ -325,13 +329,15 @@ export class ChartScreenView extends ScreenView {
 
     // Short description of the selection, for screen readers.
     const selectionDescriptionProperty = new DerivedProperty(
-      [a11y.controls.selectionPatternStringProperty, shared.selectedNuclideProperty],
-      (pattern, nuclide) =>
+      [a11y.controls.selectionPatternStringProperty, shared.selectedNuclideProperty, timeUnitsProperty],
+      (pattern, nuclide, units) =>
         StringUtils.fillIn(pattern, {
           label: nuclide.label,
           z: nuclide.z,
           n: nuclide.n,
-          decay: nuclide.isStable ? common.card.stableStringProperty.value : nuclide.halfLifeText,
+          decay: nuclide.isStable
+            ? common.card.stableStringProperty.value
+            : formatHalfLifeText(nuclide.halfLifeText, units),
         }),
     );
     shared.selectedNuclideProperty.lazyLink(() => map.addAccessibleResponse(selectionDescriptionProperty.value));

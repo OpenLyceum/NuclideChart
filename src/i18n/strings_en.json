@@ -60,6 +60,11 @@
       "mapTitle": "Chart of nuclides",
       "moveOnMap": "Move one neutron (left, right) or one proton (up, down)",
       "zoom": "Zoom in or out"
+    },
+    "timeUnits": {
+      "y": "y",
+      "d": "d",
+      "h": "h"
     }
   },
   "chart": {
@@ -172,7 +177,8 @@
       "estimatePattern": "From the curve: Δ(B/A) ≈ {{gain}} MeV × {{count}} nucleons ≈ {{energy}} MeV",
       "qPattern": "From the masses: Q = {{value}} MeV",
       "bindingGainPattern": "Gain in binding energy: {{value}} MeV",
-      "reaction": "Reaction"
+      "reaction": "Reaction",
+      "ppChainPattern": "{{reaction}} (pp chain, net)"
     },
     "cursor": {
       "readoutPattern": "{{label}}: B/A = {{value}} MeV",
@@ -220,7 +226,7 @@
     },
     "stablePattern": "β-stable: {{list}}",
     "doubleBetaPattern": "Double β only: {{list}}",
-    "mattauch": "Mattauch's rule: two neighbouring isobars are never both stable.",
+    "mattauch": "Mattauch's rule: of two neighbouring isobars, one can always β-decay. V-50, Cd-113 and Te-123 do so too slowly to notice, so they and a neighbour can both count as stable.",
     "oddAHint": "Odd A: one parabola, so usually one stable isobar.",
     "evenAHint": "Even A: pairing splits the isobars onto two parabolas, so there can be two or three stable isobars, never side by side.",
     "none": "none"
@@ -380,14 +386,15 @@
         "controlArea": "The control area chooses the series, the elapsed time, or the fissioning nucleus and mass number.",
         "interactionHint": "Drag the time slider to watch every activity in the chain rise to the parent's: secular equilibrium."
       },
-      "currentDetailsPattern": "Time {{time}} after the sample formed, in the {{parent}} series.",
+      "currentDetailsPattern": "Time {{time}} after the sample formed, in the {{parent}} series. The ratio of {{end}} to {{parent}} is {{ratio}}, which gives an age of {{age}}.",
       "controls": {
         "chainChart": "Decay chain",
         "chainChartHelp": "Arrow keys move along the chain.",
         "timeSlider": "Time",
         "massNumberSlider": "Fission-product mass number",
         "massNumberQuickPickPattern": "Mass number {{a}}"
-      }
+      },
+      "slowestDaughterPattern": "The slowest daughter, {{daughter}}, has {{percent}} percent of the parent's activity."
     }
   },
   "preferences": {

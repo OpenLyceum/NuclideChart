@@ -60,6 +60,11 @@
       "mapTitle": "Carte des nucléides",
       "moveOnMap": "Avancer d'un neutron (gauche, droite) ou d'un proton (haut, bas)",
       "zoom": "Zoomer ou dézoomer"
+    },
+    "timeUnits": {
+      "y": "a",
+      "d": "j",
+      "h": "h"
     }
   },
   "chart": {
@@ -172,7 +177,8 @@
       "estimatePattern": "D'après la courbe : Δ(B/A) ≈ {{gain}} MeV × {{count}} nucléons ≈ {{energy}} MeV",
       "qPattern": "D'après les masses : Q = {{value}} MeV",
       "bindingGainPattern": "Gain d'énergie de liaison : {{value}} MeV",
-      "reaction": "Réaction"
+      "reaction": "Réaction",
+      "ppChainPattern": "{{reaction}} (chaîne pp, bilan)"
     },
     "cursor": {
       "readoutPattern": "{{label}} : B/A = {{value}} MeV",
@@ -220,7 +226,7 @@
     },
     "stablePattern": "Bêta-stables : {{list}}",
     "doubleBetaPattern": "Seulement double β : {{list}}",
-    "mattauch": "Règle de Mattauch : deux isobares voisins ne sont jamais stables tous les deux.",
+    "mattauch": "Règle de Mattauch : de deux isobares voisins, l’un peut toujours se désintégrer par β. V-50, Cd-113 et Te-123 le font trop lentement pour qu’on le remarque ; un tel noyau et son voisin peuvent donc être tous deux comptés comme stables.",
     "oddAHint": "A impair : une seule parabole, donc en général un seul isobare stable.",
     "evenAHint": "A pair : l'appariement répartit les isobares sur deux paraboles ; il peut y avoir deux ou trois isobares stables, jamais voisins.",
     "none": "aucun"
@@ -380,14 +386,15 @@
         "controlArea": "La zone de contrôle choisit la famille, le temps écoulé, ou le noyau fissile et le nombre de masse.",
         "interactionHint": "Faites glisser le curseur de temps pour voir chaque activité de la chaîne rejoindre celle du parent : l'équilibre séculaire."
       },
-      "currentDetailsPattern": "Temps {{time}} après la formation de l'échantillon, famille de {{parent}}.",
+      "currentDetailsPattern": "Temps {{time}} après la formation de l’échantillon, famille de {{parent}}. Le rapport de {{end}} à {{parent}} est de {{ratio}}, ce qui donne un âge de {{age}}.",
       "controls": {
         "chainChart": "Chaîne de désintégration",
         "chainChartHelp": "Les flèches se déplacent le long de la chaîne.",
         "timeSlider": "Temps",
         "massNumberSlider": "Nombre de masse des produits de fission",
         "massNumberQuickPickPattern": "Nombre de masse {{a}}"
-      }
+      },
+      "slowestDaughterPattern": "Le descendant le plus lent, {{daughter}}, a {{percent}} pour cent de l’activité du père."
     }
   },
   "preferences": {

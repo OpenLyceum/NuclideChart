@@ -15,10 +15,11 @@ import { Node, Path, Rectangle, RichText, VBox } from "scenerystack/scenery";
 import { decayCategoryOf } from "../../common/model/DecayCategory.js";
 import { FISSION_SYSTEMS, isobaricChain, massChainYields } from "../../common/model/FissionYields.js";
 import { hasMode, NUCLIDE_TABLE, type Nuclide } from "../../common/model/NuclideTable.js";
-import { formatValue } from "../../common/view/format.js";
+import { formatHalfLifeText, formatValue } from "../../common/view/format.js";
 import { DECAY_CATEGORY_COLORS } from "../../common/view/mapColors.js";
 import { nuclideMarkup } from "../../common/view/NuclideCardNode.js";
 import { PlotFrameNode } from "../../common/view/PlotFrameNode.js";
+import { timeUnitsProperty } from "../../common/view/timeUnitsProperty.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import NuclideChartColors from "../../NuclideChartColors.js";
 import { DECAY_CHAINS, FONTS } from "../../NuclideChartConstants.js";
@@ -138,7 +139,9 @@ export class FissionProductsNode extends Node {
           return this.tableRow(
             [
               `${i > 0 ? "↓ " : "  "}${nuclideMarkup(nuclide)}`,
-              nuclide.isStable ? common.card.stableStringProperty.value : nuclide.halfLifeText,
+              nuclide.isStable
+                ? common.card.stableStringProperty.value
+                : formatHalfLifeText(nuclide.halfLifeText, timeUnitsProperty.value),
               independent !== null && independent > 0
                 ? formatValue(100 * independent, FISSION_PRODUCTS_NODE_SETTINGS.CHAIN_ROW_DIGITS)
                 : "—",
@@ -165,6 +168,7 @@ export class FissionProductsNode extends Node {
         massNumberProperty,
         strings.chainTitlePatternStringProperty,
         strings.table.independentStringProperty,
+        timeUnitsProperty,
       ],
       update,
     );
