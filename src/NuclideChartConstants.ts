@@ -341,6 +341,7 @@ export const CHART_SCREEN_VIEW_SETTINGS = {
   ZOOM_IN_HEIGHT: 2,
   /** Zoom slider keyboard step (dimensionless). */
   ZOOM_SLIDER_KEYBOARD_STEP: 0.5,
+  ZOOM_SLIDER_SHIFT_KEYBOARD_STEP: 0.1,
   /** Zoom slider page keyboard step (dimensionless). */
   ZOOM_SLIDER_PAGE_KEYBOARD_STEP: 2,
   ZOOM_CONTROLS_SPACING: 6,

@@ -140,6 +140,7 @@ export class ChartScreenView extends ScreenView {
       trackSize: NUCLIDE_CHART_SLIDER_OPTIONS.trackSize.copy().setWidth(CHART_SCREEN_VIEW_SETTINGS.ZOOM_SLIDER_WIDTH),
       accessibleName: a11y.controls.zoomStringProperty,
       keyboardStep: CHART_SCREEN_VIEW_SETTINGS.ZOOM_SLIDER_KEYBOARD_STEP,
+      shiftKeyboardStep: CHART_SCREEN_VIEW_SETTINGS.ZOOM_SLIDER_SHIFT_KEYBOARD_STEP,
       pageKeyboardStep: CHART_SCREEN_VIEW_SETTINGS.ZOOM_SLIDER_PAGE_KEYBOARD_STEP,
     });
     model.zoomProperty.lazyLink(() => map.reclamp());
